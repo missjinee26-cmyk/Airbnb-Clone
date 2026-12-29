@@ -89,11 +89,25 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={!isValid}
-              className={`w-full py-3 rounded-xl font-bold text-lg transition-all duration-300 ${
-                isValid
-                  ? 'bg-[#f5385d] text-white hover:bg-[#e02e4c] shadow-[0_0_20px_rgba(245,56,93,0.7)] hover:shadow-[0_0_30px_rgba(245,56,93,0.9)] transform hover:-translate-y-1'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-70'
-              }`}
+              className="w-full py-3 rounded-xl font-bold text-lg transition-all duration-300"
+              style={{
+                backgroundColor: isValid ? '#f5385d' : '#d1d5db',
+                color: isValid ? '#ffffff' : '#9ca3af',
+                boxShadow: isValid ? '0 0 20px rgba(245, 56, 93, 0.6)' : 'none',
+                cursor: isValid ? 'pointer' : 'not-allowed',
+              }}
+              onMouseEnter={(e) => {
+                if (isValid) {
+                  e.target.style.boxShadow = '0 0 30px rgba(245, 56, 93, 0.9)';
+                  e.target.style.transform = 'translateY(-1px)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (isValid) {
+                  e.target.style.boxShadow = '0 0 20px rgba(245, 56, 93, 0.6)';
+                  e.target.style.transform = 'translateY(0)';
+                }
+              }}
             >
               Login
             </button>
