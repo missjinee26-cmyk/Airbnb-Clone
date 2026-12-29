@@ -10,6 +10,7 @@ const RegisterPage = () => {
     name: '',
     email: '',
     password: '',
+    confirmPassword: '',
   });
   const [redirect, setRedirect] = useState(false);
   const auth = useAuth();
@@ -21,6 +22,11 @@ const RegisterPage = () => {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
+      toast.error('Passwords do not match');
+      return;
+    }
 
     const response = await auth.register(formData);
     if (response.success) {
@@ -52,16 +58,18 @@ const RegisterPage = () => {
   const isValid =
     formData.name.trim() !== '' &&
     formData.email.trim() !== '' &&
-    formData.password.trim() !== '';
+    formData.password.trim() !== '' &&
+    formData.confirmPassword.trim() !== '' &&
+    formData.password === formData.confirmPassword;
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       <div className="w-full max-w-md">
         <div
-          className={`mb-8 p-8 rounded-2xl bg-white transition-all duration-300 ${
+          className={`p-8 rounded-2xl bg-white transition-all duration-300 mb-8 ${
             isValid
-              ? 'shadow-[0_0_30px_rgba(245,56,93,0.4)] border border-[#f5385d]'
-              : 'shadow-lg border border-gray-100'
+              ? 'border-2 border-[#f5385d] shadow-[0_0_30px_rgba(245,56,93,0.4)]'
+              : 'border border-gray-100 shadow-sm'
           }`}
         >
           <h1 className="mb-4 text-center text-4xl font-bold text-gray-900">Register</h1>
@@ -106,13 +114,30 @@ const RegisterPage = () => {
                 }`}
               />
             </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+              <input
+                name="confirmPassword"
+                type="password"
+                placeholder="confirm password"
+                value={formData.confirmPassword}
+                onChange={handleFormData}
+                className={`w-full rounded-xl border py-3 px-4 focus:ring-2 focus:outline-none ${
+                  formData.confirmPassword && formData.password === formData.confirmPassword
+                    ? 'border-[#f5385d] focus:ring-[#f5385d]'
+                    : formData.confirmPassword
+                    ? 'border-red-500 focus:ring-red-500'
+                    : 'border-gray-300 focus:ring-gray-300'
+                }`}
+              />
+            </div>
             <button
               type="submit"
               disabled={!isValid}
-              className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 ${
+              className={`w-full py-3 rounded-xl font-bold text-lg transition-all duration-300 ${
                 isValid
-                  ? 'bg-[#f5385d] text-white hover:bg-[#e02e4c] shadow-[0_0_15px_rgba(245,56,93,0.6)] hover:shadow-[0_0_25px_rgba(245,56,93,0.8)]'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  ? 'bg-[#f5385d] text-white hover:bg-[#e02e4c] shadow-[0_0_20px_rgba(245,56,93,0.7)] hover:shadow-[0_0_30px_rgba(245,56,93,0.9)] transform hover:-translate-y-1'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-70'
               }`}
             >
               Register

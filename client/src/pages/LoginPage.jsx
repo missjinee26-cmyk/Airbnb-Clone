@@ -51,10 +51,10 @@ const LoginPage = () => {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       <div className="w-full max-w-md">
         <div
-          className={`mb-8 p-8 rounded-2xl bg-white transition-all duration-300 ${
+          className={`p-8 rounded-2xl bg-white transition-all duration-300 mb-8 ${
             isValid
-              ? 'shadow-[0_0_30px_rgba(245,56,93,0.4)] border border-[#f5385d]'
-              : 'shadow-lg border border-gray-100'
+              ? 'border-2 border-[#f5385d] shadow-[0_0_30px_rgba(245,56,93,0.4)]'
+              : 'border border-gray-100 shadow-sm'
           }`}
         >
           <h1 className="mb-4 text-center text-4xl font-bold text-gray-900">Login</h1>
@@ -89,10 +89,10 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={!isValid}
-              className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 ${
+              className={`w-full py-3 rounded-xl font-bold text-lg transition-all duration-300 ${
                 isValid
-                  ? 'bg-[#f5385d] text-white hover:bg-[#e02e4c] shadow-[0_0_15px_rgba(245,56,93,0.6)] hover:shadow-[0_0_25px_rgba(245,56,93,0.8)]'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  ? 'bg-[#f5385d] text-white hover:bg-[#e02e4c] shadow-[0_0_20px_rgba(245,56,93,0.7)] hover:shadow-[0_0_30px_rgba(245,56,93,0.9)] transform hover:-translate-y-1'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-70'
               }`}
             >
               Login

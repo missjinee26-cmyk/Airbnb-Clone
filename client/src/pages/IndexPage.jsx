@@ -91,7 +91,6 @@ const IndexPage = () => {
     return <Spinner />;
   }
 
-  // Use sample places if no places from database
   const displayPlaces = places.length > 0 ? places : samplePlaces;
 
   return (
@@ -100,22 +99,19 @@ const IndexPage = () => {
       <section className="relative bg-gray-50 py-20 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-60" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <div className="flex justify-between items-center max-w-md mx-auto mb-8">
-            <span className="text-3xl font-bold text-gray-900 tracking-tighter">airbnb</span>
-          </div>
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
             Find your perfect stay
           </h1>
           <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
             Discover unique homes, apartments, and experiences across India.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-2xl mx-auto">
             <input
               type="text"
               placeholder="Search destinations in India..."
-              className="px-4 py-3 rounded-xl text-gray-900 shadow-sm border border-gray-200 focus:ring-2 focus:ring-primary focus:outline-none w-full sm:w-96"
+              className="flex-1 px-5 py-4 rounded-2xl text-gray-900 shadow-sm border border-gray-200 focus:ring-2 focus:ring-primary focus:outline-none text-lg"
             />
-            <button className="px-6 py-3 bg-gray-900 text-white rounded-xl font-semibold hover:bg-gray-800 transition">
+            <button className="px-8 py-4 bg-[#f5385d] text-white rounded-2xl font-bold text-lg hover:bg-[#e02e4c] transition-all shadow-[0_0_20px_rgba(245,56,93,0.5)] hover:shadow-[0_0_30px_rgba(245,56,93,0.7)]">
               Search
             </button>
           </div>
@@ -127,7 +123,7 @@ const IndexPage = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-2xl font-bold text-gray-900">Places to stay in India</h2>
-            <a href="/account/places/new" className="text-primary font-medium hover:underline">
+            <a href="/account/places/new" className="text-[#f5385d] font-medium hover:underline">
               List your place →
             </a>
           </div>
