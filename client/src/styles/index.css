@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+input[type='text'],
+input[type='password'],
+input[type='email'],
+input[type='number'],
+input[type='tel'],
+textarea {
+  margin: 0.5rem 0;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 0.75rem;
+}
+
+textarea {
+  height: 140px;
+}
+
+button {
+  background-color: #d1d5db;
+}
+
+button.primary {
+  background-color: #f5385d;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  color: #ffffff;
+}
+
+.card {
+  height: 360px;
+  width: 280px;
+}
