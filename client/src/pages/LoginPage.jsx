@@ -3,7 +3,6 @@ import { Link, Navigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { GoogleLogin } from '@react-oauth/google';
 
-import ProfilePage from './ProfilePage';
 import { useAuth } from '@/hooks';
 
 const LoginPage = () => {
@@ -43,56 +42,78 @@ const LoginPage = () => {
   }
 
   if (auth.user) {
-    return <ProfilePage />;
+    return <Navigate to={'/account'} />;
   }
 
   return (
-    <div className="mt-4 flex grow items-center justify-around p-4 md:p-0">
-      <div className="mb-40">
-        <h1 className="mb-4 text-center text-4xl">Login</h1>
-        <form className="mx-auto max-w-md" onSubmit={handleFormSubmit}>
-          <input
-            type="email"
-            name="email"
-            placeholder="your@email.com"
-            value={formData.email}
-            onChange={handleFormData}
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="password"
-            value={formData.password}
-            onChange={handleFormData}
-          />
-          <button className="primary my-4">Login</button>
-        </form>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+      <div className="w-full max-w-md">
+        <div className="mb-8">
+          <h1 className="mb-4 text-center text-4xl font-bold text-gray-900">Login</h1>
+          <p className="text-center text-gray-600 mb-8">Welcome back to Airbnb Clone</p>
+          <form className="space-y-4" onSubmit={handleFormSubmit}>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="your@email.com"
+                value={formData.email}
+                onChange={handleFormData}
+                className="w-full rounded-xl border border-gray-300 py-3 px-4 focus:ring-2 focus:ring-primary focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <input
+                type="password"
+                name="password"
+                placeholder="password"
+                value={formData.password}
+                onChange={handleFormData}
+                className="w-full rounded-xl border border-gray-300 py-3 px-4 focus:ring-2 focus:ring-primary focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full py-3 bg-gray-900 text-white rounded-xl font-semibold hover:bg-gray-800 transition"
+            >
+              Login
+            </button>
+          </form>
 
-        <div className="mb-4 flex w-full items-center gap-4">
-          <div className="h-0 w-1/2 border-[1px]"></div>
-          <p className="small -mt-1">or</p>
-          <div className="h-0 w-1/2 border-[1px]"></div>
-        </div>
+          <div className="mt-6">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-gray-300"></div>
+              </div>
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-gray-50 px-2 text-gray-500">Or continue with</span>
+              </div>
+            </div>
 
-        {/* Google login button */}
-        <div className="flex h-[50px] justify-center">
-          <GoogleLogin
-            onSuccess={(credentialResponse) => {
-              handleGoogleLogin(credentialResponse.credential);
-            }}
-            onError={() => {
-              console.log('Login Failed');
-            }}
-            text="continue_with"
-            width="350"
-          />
-        </div>
+            <div className="mt-4">
+              <GoogleLogin
+                onSuccess={(credentialResponse) => {
+                  handleGoogleLogin(credentialResponse.credential);
+                }}
+                onError={() => {
+                  console.log('Login Failed');
+                }}
+                text="continue_with"
+                style={{ width: '100%', height: '48px' }}
+              />
+            </div>
+          </div>
 
-        <div className="py-2 text-center text-gray-500">
-          Don't have an account yet?{' '}
-          <Link className="text-black underline" to={'/register'}>
-            Register now
-          </Link>
+          <div className="mt-8 text-center">
+            <p className="text-sm text-gray-600">
+              Don't have an account yet?{' '}
+              <Link className="text-primary font-medium hover:underline" to={'/register'}>
+                Register now
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>
