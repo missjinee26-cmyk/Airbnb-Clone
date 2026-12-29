@@ -98,14 +98,14 @@ const IndexPage = () => {
       {/* Hero Section */}
       <section className="relative bg-gray-50 py-20 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-60" />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+        <div className="relative z-10 max-w-5xl mx-auto text-center">
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
             Find your perfect stay
           </h1>
-          <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 mb-10 max-w-3xl mx-auto">
             Discover unique homes, apartments, and experiences across India.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-2xl mx-auto">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-4xl mx-auto">
             <input
               type="text"
               placeholder="Search destinations in India..."
@@ -128,7 +128,7 @@ const IndexPage = () => {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 justify-items-center py-32 px-4 md:grid-cols-2 md:gap-0 lg:grid-cols-3 lg:gap-2 xl:grid-cols-4 xl:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {displayPlaces.map((place) => (
               <PlaceCard key={place._id} place={place} />
             ))}
