@@ -91,7 +91,7 @@ const IndexPage = () => {
     return <Spinner />;
   }
 
-  const displayPlaces = places.length > 0 ? places : samplePlaces;
+  const displayPlaces = (places.length > 0 ? places : samplePlaces).slice(0, 4);
 
   return (
     <div className="min-h-screen flex flex-col">
