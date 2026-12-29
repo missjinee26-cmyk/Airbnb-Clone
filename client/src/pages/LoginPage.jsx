@@ -57,9 +57,9 @@ const LoginPage = () => {
               : 'border border-gray-100 shadow-sm'
           }`}
         >
-          <h1 className="mb-4 text-center text-4xl font-bold text-gray-900">Login</h1>
+          <h1 className="mb-4 text-center text-3xl font-bold text-gray-900 leading-tight">Login</h1>
           <p className="text-center text-gray-600 mb-8">Welcome back to Airbnb Clone</p>
-          <form className="space-y-4" onSubmit={handleFormSubmit}>
+          <form className="space-y-5" onSubmit={handleFormSubmit}>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
               <input
