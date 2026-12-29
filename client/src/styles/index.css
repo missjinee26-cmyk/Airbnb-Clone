@@ -19,17 +19,46 @@ textarea {
 
 button {
   background-color: #d1d5db;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 button.primary {
   background-color: #f5385d;
   width: 100%;
   border-radius: 0.5rem;
-  padding: 0.5rem;
+  padding: 0.75rem;
   color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px 0 rgba(245, 56, 93, 0.39);
+}
+
+button.primary:hover {
+  background-color: #e02e4c;
+  box-shadow: 0 8px 25px 0 rgba(245, 56, 93, 0.6);
+  transform: translateY(-2px);
+}
+
+button.primary:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px 0 rgba(245, 56, 93, 0.39);
+}
+
+button:not(.primary):hover {
+  background-color: #b9bbc0;
 }
 
 .card {
   height: 360px;
   width: 280px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
 }

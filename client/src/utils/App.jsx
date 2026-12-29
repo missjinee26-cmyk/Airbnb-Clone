@@ -3,22 +3,22 @@ import { Routes, Route } from 'react-router-dom';
 import { Slide, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import Layout from './components/ui/Layout';
-import IndexPage from './pages/IndexPage';
-import RegisterPage from './pages/RegisterPage';
-import LoginPage from './pages/LoginPage';
-import ProfilePage from './pages/ProfilePage';
-import PlacesPage from './pages/PlacesPage';
-import BookingsPage from './pages/BookingsPage';
-import PlacesFormPage from './pages/PlacesFormPage';
-import PlacePage from './pages/PlacePage';
-import SingleBookedPlace from './pages/SingleBookedPlace';
+import Layout from '../components/ui/Layout';
+import IndexPage from '../pages/IndexPage';
+import RegisterPage from '../pages/RegisterPage';
+import LoginPage from '../pages/LoginPage';
+import ProfilePage from '../pages/ProfilePage';
+import PlacesPage from '../pages/PlacesPage';
+import BookingsPage from '../pages/BookingsPage';
+import PlacesFormPage from '../pages/PlacesFormPage';
+import PlacePage from '../pages/PlacePage';
+import SingleBookedPlace from '../pages/SingleBookedPlace';
 import axiosInstance from './utils/axios';
-import { UserProvider } from './providers/UserProvider';
-import { PlaceProvider } from './providers/PlaceProvider';
+import { UserProvider } from '../providers/UserProvider';
+import { PlaceProvider } from '../providers/PlaceProvider';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { getItemFromLocalStorage } from './utils';
-import NotFoundPage from './pages/NotFoundPage';
+import NotFoundPage from '../pages/NotFoundPage';
 
 function App() {
   useEffect(() => {
