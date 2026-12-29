@@ -57,7 +57,13 @@ const RegisterPage = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       <div className="w-full max-w-md">
-        <div className="mb-8">
+        <div
+          className={`mb-8 p-8 rounded-2xl bg-white transition-all duration-300 ${
+            isValid
+              ? 'shadow-[0_0_30px_rgba(245,56,93,0.4)] border border-[#f5385d]'
+              : 'shadow-lg border border-gray-100'
+          }`}
+        >
           <h1 className="mb-4 text-center text-4xl font-bold text-gray-900">Register</h1>
           <p className="text-center text-gray-600 mb-8">Create your Airbnb Clone account</p>
           <form className="space-y-4" onSubmit={handleFormSubmit}>

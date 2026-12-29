@@ -84,10 +84,17 @@ const ProfilePage = () => {
               {/* <Button varient="secondary">Edit profile</Button> */}
               <EditProfileDialog />
 
-              <Button variant="secondary" onClick={handleLogout}>
+              <button
+                onClick={handleLogout}
+                className={`w-full py-2 rounded-xl font-semibold transition-all duration-300 ${
+                  true
+                    ? 'bg-[#f5385d] text-white hover:bg-[#e02e4c] shadow-[0_0_15px_rgba(245,56,93,0.6)] hover:shadow-[0_0_25px_rgba(245,56,93,0.8)]'
+                    : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                }`}
+              >
                 <LogOut className="mr-2 h-4 w-4" />
                 Logout
-              </Button>
+              </button>
             </div>
           </div>
         </div>
