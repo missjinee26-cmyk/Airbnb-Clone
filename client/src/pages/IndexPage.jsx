@@ -96,22 +96,22 @@ const IndexPage = () => {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Hero Section */}
-      <section className="relative bg-gray-50 py-20 px-4 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-60" />
-        <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
+      <section className="relative bg-gray-50 py-16 px-4 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-50" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
             Find your perfect stay
           </h1>
-          <p className="text-lg text-gray-600 mb-10 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
             Discover unique homes, apartments, and experiences across India.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-4xl mx-auto">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-md mx-auto">
             <input
               type="text"
               placeholder="Search destinations in India..."
-              className="flex-1 px-5 py-4 rounded-2xl text-gray-900 shadow-sm border border-gray-200 focus:ring-2 focus:ring-primary focus:outline-none text-lg"
+              className="flex-1 px-5 py-4 rounded-2xl text-gray-900 shadow-sm border border-gray-200 focus:ring-2 focus:ring-primary focus:outline-none text-base"
             />
-            <button className="px-8 py-4 bg-[#f5385d] text-white rounded-2xl font-bold text-lg hover:bg-[#e02e4c] transition-all shadow-[0_0_20px_rgba(245,56,93,0.5)] hover:shadow-[0_0_30px_rgba(245,56,93,0.7)]">
+            <button className="px-8 py-4 bg-[#f5385d] text-white rounded-2xl font-bold text-base hover:bg-[#e02e4c] transition-all shadow-[0_0_20px_rgba(245,56,93,0.5)] hover:shadow-[0_0_30px_rgba(245,56,93,0.7)] whitespace-nowrap">
               Search
             </button>
           </div>
