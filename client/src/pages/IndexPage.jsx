@@ -4,19 +4,6 @@ import PlaceCard from '@/components/ui/PlaceCard';
 
 const samplePlaces = [
     {
-        _id: '1',
-        title: 'Cozy Apartment in Connaught Place',
-        address: 'Connaught Place, New Delhi',
-        price: 2500,
-        maxGuests: 4,
-        photos: [
-            'https://images.unsplash.com/photo-1502672260266-1c1ef1d6f3f6?w=800&q=80',
-            'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',
-        ],
-        description: 'Beautiful apartment in the heart of Delhi with city views.',
-        perks: ['WiFi', 'Kitchen', 'Washer'],
-    },
-    {
         _id: '2',
         title: 'Modern Sea View Apartment',
         address: 'Marine Drive, Mumbai',
