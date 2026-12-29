@@ -45,7 +45,6 @@ const LoginPage = () => {
     return <Navigate to={'/account'} />;
   }
 
-  // Check if form is valid
   const isValid = formData.email.trim() !== '' && formData.password.trim() !== '';
 
   return (
@@ -64,7 +63,7 @@ const LoginPage = () => {
                 value={formData.email}
                 onChange={handleFormData}
                 className={`w-full rounded-xl border py-3 px-4 focus:ring-2 focus:outline-none ${
-                  formData.email ? 'border-primary focus:ring-primary' : 'border-gray-300 focus:ring-gray-300'
+                  formData.email ? 'border-[#f5385d] focus:ring-[#f5385d]' : 'border-gray-300 focus:ring-gray-300'
                 }`}
               />
             </div>
@@ -77,7 +76,7 @@ const LoginPage = () => {
                 value={formData.password}
                 onChange={handleFormData}
                 className={`w-full rounded-xl border py-3 px-4 focus:ring-2 focus:outline-none ${
-                  formData.password ? 'border-primary focus:ring-primary' : 'border-gray-300 focus:ring-gray-300'
+                  formData.password ? 'border-[#f5385d] focus:ring-[#f5385d]' : 'border-gray-300 focus:ring-gray-300'
                 }`}
               />
             </div>
@@ -86,7 +85,7 @@ const LoginPage = () => {
               disabled={!isValid}
               className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 ${
                 isValid
-                  ? 'bg-gray-900 text-white hover:bg-gray-800 box-shadow-[0_0_15px_rgba(245,56,93,0.6)] hover:box-shadow-[0_0_25px_rgba(245,56,93,0.8)]'
+                  ? 'bg-[#f5385d] text-white hover:bg-[#e02e4c] shadow-[0_0_15px_rgba(245,56,93,0.6)] hover:shadow-[0_0_25px_rgba(245,56,93,0.8)]'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed'
               }`}
             >
@@ -121,7 +120,7 @@ const LoginPage = () => {
           <div className="mt-8 text-center">
             <p className="text-sm text-gray-600">
               Don't have an account yet?{' '}
-              <Link className="text-primary font-medium hover:underline" to={'/register'}>
+              <Link className="text-[#f5385d] font-medium hover:underline" to={'/register'}>
                 Register now
               </Link>
             </p>
