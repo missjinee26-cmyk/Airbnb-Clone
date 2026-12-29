@@ -108,7 +108,11 @@ export const Header = () => {
             )}
           </div>
 
-          {user && <div className="hidden md:block">{user.name}</div>}
+          {user ? (
+              <div className="hidden md:block">{user.name}</div>
+          ) : (
+              <div className="hidden md:block">Login / Sign up</div>
+          )}
         </Link>
       </div>
     </header>
