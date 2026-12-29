@@ -13,7 +13,7 @@ connectWithDB();
 cloudinary.config({
     cloud_name:'miz8dqqt',
     api_key:'426119529456516',
-    api_secret: 'PAu5w68SCPRz5lVixovcWen_7As',
+    api_secret: 'PAu5w68SCPRz5lVixovcWen_7As'
 })
 
 const app = express();
@@ -42,7 +42,7 @@ app.use(
      // Serve built client in production
      if (process.env.NODE_ENV === "production") {
          app.use(express.static(path.join(__dirname, "../client/dist")));
-         app.get("/*", (req, res) => {
+         app.use((req, res) => {
              res.sendFile(path.join(__dirname, "../client/dist/index.html"));
          });
      }
