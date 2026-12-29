@@ -22,7 +22,6 @@ import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   useEffect(() => {
-    // set the token on refreshing the website
     axiosInstance.defaults.headers.common[
       'Authorization'
     ] = `Bearer ${getItemFromLocalStorage('token')}`;
@@ -33,22 +32,22 @@ function App() {
       <UserProvider>
         <PlaceProvider>
           <Routes>
-            <Route path="/" element={<Layout />}>
+            {/* Routes with Layout (Header + Footer) */}
+            <Route element={<Layout />}>
               <Route index element={<IndexPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route path="/account" element={<ProfilePage />} />
               <Route path="/account/places" element={<PlacesPage />} />
               <Route path="/account/places/new" element={<PlacesFormPage />} />
               <Route path="/account/places/:id" element={<PlacesFormPage />} />
               <Route path="/place/:id" element={<PlacePage />} />
               <Route path="/account/bookings" element={<BookingsPage />} />
-              <Route
-                path="/account/bookings/:id"
-                element={<SingleBookedPlace />}
-              />
-              <Route path="*" element={<NotFoundPage />} />
+              <Route path="/account/bookings/:id" element={<SingleBookedPlace />} />
+              <Route path="/account" element={<ProfilePage />} />
             </Route>
+
+            {/* Routes without Layout - full screen pages */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
           <ToastContainer autoClose={2000} transition={Slide} />
         </PlaceProvider>
